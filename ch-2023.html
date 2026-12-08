@@ -1366,12 +1366,12 @@ function renderWbList(){
         "<button type='button' class='mini-btn red' onclick='delQ(" + idx + ")'>Delete</button>" +
       "</span></div>" +
       "<textarea onclick='event.stopPropagation()' oninput='updQ(" + idx + ",\"text\",this.value)'>" + esc(q.text) + "</textarea>" +
-      (q.cropDataUrl ? "<img class='crop-img' src='" + q.cropDataUrl + "' alt='Cropped image for Q." + q.paperNum + "' />" : "");
+      (q.cropDataUrl ? (sel ? "<img class='crop-img' src='" + q.cropDataUrl + "' alt='Cropped image for Q." + q.paperNum + "' />" : "<div style='font-size:12px;color:#666'>Question image attached - click this question to view it.</div>") : "");
     if (q.type !== "NAT"){
       html += "<div class='opt-grid' onclick='event.stopPropagation()'>";
       LETTERS.forEach(function(l, oi){
         html += "<div class='opt-cell'><b>(" + l + ")</b>" +
-          (q.optionCrops[oi] ? "<img src='" + q.optionCrops[oi] + "' alt='Option " + l + " image' />"
+          (q.optionCrops[oi] ? (sel ? "<img src='" + q.optionCrops[oi] + "' alt='Option " + l + " image' />" : "<span style='font-size:12px;color:#666'>[image]</span>")
                              : "<input type='text' value='" + escA(q.options[oi]) + "' placeholder='Option (" + l + ")' onchange='updOpt(" + idx + "," + oi + ",this.value)' />") +
           "</div>";
       });
@@ -1790,7 +1790,7 @@ function openPaperModal(){
       "<div style='margin-top:4px; font-size:13px'>" + q.options.map(function(o, i){ return "(" + LETTERS[i] + ") " + esc(o); }).join(" &nbsp;|&nbsp; ") + "</div>";
     return "<div style='border-bottom:1px solid #e5e7eb; padding:10px 0'>" +
       "<div style='font-weight:800; font-size:12px; color:var(--navy)'>Paper Q." + q.paperNum + " &middot; " + esc(q.section) + " &middot; " + q.type + " &middot; +" + fmtNum(q.marks) + " / &minus;" + fmtNum(q.neg) + "</div>" +
-      (q.cropDataUrl ? "<img src='" + q.cropDataUrl + "' style='max-height:190px; max-width:100%; border:1px solid #d1d5db; margin-top:6px' alt='Question " + q.paperNum + "' />"
+      (q.cropDataUrl ? "<img loading='lazy' decoding='async' src='" + q.cropDataUrl + "' style='max-height:190px; max-width:100%; border:1px solid #d1d5db; margin-top:6px' alt='Question " + q.paperNum + "' />"
                      : "<div style='font-size:14px; white-space:pre-line; margin-top:4px'>" + esc(q.text) + "</div>") + opts + "</div>";
   }).join("");
   openModal("modal-paper");
